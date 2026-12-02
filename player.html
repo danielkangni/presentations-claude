@@ -9,6 +9,7 @@
   --uifont:'Segoe UI',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--ui);color:var(--txt);font:15px/1.5 var(--uifont)}
+#root{height:100%}
 .screen{position:relative;width:100%;height:100%;overflow:hidden;background:#000}
 .frame{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
@@ -129,7 +130,7 @@ Promise.all([
   });
   var m=/^#(\d+)$/.exec(location.hash);idx=m?Math.min(Math.max(+m[1]-1,0),slides.length-1):0;
   build();
-}).catch(function(){root.innerHTML='<p class="err">Impossible de charger cette présentation. <a href="./" style="color:#7D9BFF">Retour</a></p>';});
+}).catch(function(e){console.error(e);root.innerHTML='<p class="err">Impossible de charger cette présentation. <a href="./" style="color:#7D9BFF">Retour</a><br><small>'+esc(e&&e.message||e)+'</small></p>';});
 
 function prepare(sec,live){
   var s=sec.cloneNode(true);
