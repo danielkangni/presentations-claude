@@ -1,0 +1,11 @@
+<section id="security">
+<p class="eyebrow">Security</p>
+<h2>Secrets never reach the browser</h2>
+<div class="cards" style="margin-top:96px;">
+<div class="card" style="--i:0;"><x-icon name="Key"></x-icon><h3>Argon2id</h3><p class="body">Hashed passwords</p></div>
+<div class="card" style="--i:1;"><x-icon name="Lock"></x-icon><h3>httpOnly JWT</h3><p class="body">Rotated refresh tokens</p></div>
+<div class="card" style="--i:2;"><x-icon name="Verified"></x-icon><h3>AES-256-GCM</h3><p class="body">Encrypted OAuth tokens</p></div>
+</div>
+<div class="foot"><p class="ft">Dashboard</p><p class="ft">10</p></div>
+<aside>[BACKEND — 30 s] Passwords hashed with Argon2id; 15-min JWT + rotated refresh token in httpOnly cookies; OAuth state parameter and tokens encrypted at rest. The browser only sees “linked / not linked”.</aside>
+</section>

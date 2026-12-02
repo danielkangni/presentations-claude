@@ -1,0 +1,16 @@
+<section id="cache" class="accent">
+<p class="eyebrow">How refresh works</p>
+<div style="display:flex; align-items:center; gap:120px; flex:1;">
+<div class="rise" style="display:flex; flex-direction:column; gap:16px; width:640px;">
+<p class="num" style="font-size:240px; letter-spacing:-8px;">10 → 1</p>
+<h3>10 widgets, 1 API call</h3>
+</div>
+<div style="display:flex; flex-direction:column; gap:40px; flex:1;">
+<h3 class="rise" style="--i:1;">One timer per widget</h3>
+<h3 class="rise" style="--i:2;">Cache keyed by config</h3>
+<h3 class="rise" style="--i:3;">Errors cached too</h3>
+</div>
+</div>
+<div class="foot"><p class="ft" style="color:#16302A;">Dashboard</p><p class="ft" style="color:#16302A;">09</p></div>
+<aside>[BACKEND — 35 s] Each widget has its own timer, but timers go through a cache keyed by widget + config, not by user. Ten people following Paris = one call. Errors are cached so a failing API isn’t hammered.</aside>
+</section>

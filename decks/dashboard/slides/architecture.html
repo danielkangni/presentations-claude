@@ -1,0 +1,38 @@
+<section id="architecture">
+<p class="eyebrow">Architecture</p>
+<h2>Three containers, one command</h2>
+<div style="display:flex; align-items:flex-start; gap:24px; margin-top:72px;">
+<div class="rise" style="--i:0; width:300px; box-sizing:border-box; background:#18222E; border:2px solid #2C3B4A; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:8px;">
+<p style="font-size:24px; color:#4FD1A5; font-family:'Space Grotesk', Arial, sans-serif; font-weight:600;">:8081</p>
+<h3 style="font-size:36px;">Next.js</h3>
+</div>
+<div class="rise" style="--i:1; margin-top:44px;"><x-shape kind="arrow-right" style="background:#4FD1A5; width:72px; height:36px;"></x-shape></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+<div class="rise" style="--i:2; width:580px; box-sizing:border-box; background:#18222E; border:2px solid #4FD1A5; border-radius:16px; padding:28px; display:flex; flex-direction:column; gap:16px;">
+<p style="font-size:24px; color:#4FD1A5; font-family:'Space Grotesk', Arial, sans-serif; font-weight:600;">:8080 · EXPRESS</p>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+<p style="font-size:24px; background:#0E151D; border-radius:10px; padding:14px 18px;">Auth</p>
+<p style="font-size:24px; background:#0E151D; border-radius:10px; padding:14px 18px;">OAuth</p>
+<p style="font-size:24px; background:#0E151D; border-radius:10px; padding:14px 18px;">Widget registry</p>
+<p style="font-size:24px; background:#0E151D; border-radius:10px; padding:14px 18px;">Timers</p>
+</div>
+</div>
+<div class="rise" style="--i:3;"><x-shape kind="arrow-down" style="background:#7E8B97; width:32px; height:56px;"></x-shape></div>
+<div class="rise" style="--i:4; width:580px; box-sizing:border-box; background:#18222E; border:2px solid #2C3B4A; border-radius:16px; padding:24px 28px;">
+<h3 style="font-size:32px;">PostgreSQL</h3>
+</div>
+</div>
+<div class="rise" style="--i:5; margin-top:44px;"><x-shape kind="arrow-right" style="background:#4FD1A5; width:72px; height:36px;"></x-shape></div>
+<div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
+<div class="rise" style="--i:6; width:480px; box-sizing:border-box; background:#18222E; border:2px solid #F2A65A; border-radius:16px; padding:28px;">
+<h3 style="font-size:32px; color:#F2A65A;">Shared cache</h3>
+</div>
+<div class="rise" style="--i:7;"><x-shape kind="arrow-down" style="background:#7E8B97; width:32px; height:56px;"></x-shape></div>
+<div class="rise" style="--i:8; width:480px; box-sizing:border-box; background:#18222E; border:2px solid #2C3B4A; border-radius:16px; padding:28px;">
+<h3 style="font-size:32px;">External APIs</h3>
+</div>
+</div>
+</div>
+<div class="foot"><p class="ft">docker-compose up</p><p class="ft">08</p></div>
+<aside>[BACKEND — 45 s] Left to right: browser → Express API → PostgreSQL; external APIs only from the server, through a shared cache. The widget registry is the single source of truth: it feeds /about.json, validation and the frontend form.</aside>
+</section>

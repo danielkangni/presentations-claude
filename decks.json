@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dashboard",
+    "title": "Dashboard — Keynote",
+    "category": "Epitech",
+    "description": "Soutenance du projet Dashboard (G-WEB-500) : le problème, la démo vidéo, la stack, l'architecture et la sécurité.",
+    "date": "2026-12-01",
+    "bg": "#0E151D",
+    "fg": "#4FD1A5",
+    "video": true,
+    "blobs": {
+      "f407335291542162193e25a2e7bc53f2": "media/demo-poster.png",
+      "21c410c50c5e955a1399ea31730e2de0": "media/demo.mp4"
+    }
+  }
+]

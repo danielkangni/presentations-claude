@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Présentathèque</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#ECEFF3;--surface:#fff;--ink:#12161C;--muted:#586272;--line:#D5DAE1;--accent:#2F5BEA;--video:#C9581C;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Instrument Sans','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1318;--surface:#181D24;--ink:#EEF1F5;--muted:#98A2B1;--line:#2A313B;--accent:#7D9BFF;--video:#F0965C;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left)) 64px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1;letter-spacing:-.02em;margin:0}
+.sub{color:var(--muted);margin:10px 0 32px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/9;padding:22px 24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.eb{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tt{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;margin:6px 0 0}
+.meta{display:flex;gap:8px;font:500 12px var(--mono)}
+.pill{padding:3px 8px;border-radius:999px;background:rgba(127,127,127,.22)}
+.pill.vid{background:var(--video);color:#fff}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.desc{color:var(--muted);font-size:14.5px;margin:0}
+.row{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.row a{flex:1;text-align:center;padding:9px 12px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.row a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.note{margin-top:36px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Présentathèque</h1>
+  <p class="sub">Mes présentations, à regarder librement. Aucun compte n'est nécessaire.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Astuce : dans une présentation, appuie sur <b>P</b> pour le mode présentateur (notes visibles seulement sur ton écran) et sur <b>F</b> pour le plein écran.</p>
+</div>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hex(c,d){return /^#[0-9a-fA-F]{6}$/.test(c||'')?c:d}
+function dark(h){var n=parseInt(h.slice(1),16);return (0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))<140}
+fetch('decks.json').then(function(r){return r.json()}).then(function(decks){
+  decks.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  document.getElementById('grid').innerHTML=decks.map(function(d){
+    var bg=hex(d.bg,'#1E2530'),fg=hex(d.fg,'#7D9BFF'),txt=dark(bg)?'#F4F6F8':'#14181E',u='player.html?deck='+encodeURIComponent(d.id);
+    return '<article class="card"><a class="thumb" href="'+u+'" style="background:'+bg+';color:'+txt+'">'+
+      '<div><div class="eb" style="color:'+fg+'">'+esc(d.category)+'</div><p class="tt">'+esc(d.title)+'</p></div>'+
+      '<div class="meta">'+(d.video?'<span class="pill vid">▶ Vidéo</span>':'')+'</div></a>'+
+      '<div class="body"><p class="desc">'+esc(d.description)+'</p>'+
+      '<div class="row"><a class="primary" href="'+u+'">Regarder</a><a href="'+u+'&view=presenter">Présenter</a></div></div></article>';
+  }).join('');
+});
+</script>
+</body>
+</html>
